@@ -1,7 +1,9 @@
-<html lang="fr"><head>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tableau de veille cybersécurité – novembre 2026</title>
+<title>Tableau de veille cybersécurité – octobre à décembre 2026</title>
 <style>
 :root {
   box-sizing: border-box;
@@ -117,7 +119,7 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
 <body>
 <main>
   <h1>Tableau de veille cybersécurité</h1>
-  <p class="sub">Failles et incidents d’octobre 2026, relevés au 2 novembre 2026.</p>
+  <p class="sub">Failles et incidents d’octobre à décembre 2026, relevés au 5 décembre 2026.</p>
 
   <h2>Veille informatique fin octobre</h2>
   <div class="wrap" tabindex="0" role="region" aria-label="Tableau de veille 1">
@@ -171,7 +173,7 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
     </table>
   </div>
 
-  <h2>Veille informatique début cotobre 2026</h2>
+  <h2>Veille informatique début octobre 2026</h2>
   <div class="wrap" tabindex="0" role="region" aria-label="Tableau de veille 2">
     <table>
       <thead>
@@ -210,8 +212,9 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
       </tbody>
     </table>
   </div>
+
   <h2>Veille informatique mi novembre 2026</h2>
-  <div class="wrap" tabindex="0" role="region" aria-label="Tableau de veille 2">
+  <div class="wrap" tabindex="0" role="region" aria-label="Tableau de veille 3">
     <table>
       <thead>
         <tr>
@@ -223,32 +226,106 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
       </thead>
       <tbody>
         <tr>
-          <th scope="row">12/11/2026</th>
-          <td><span class="tag">IA</span><small>Faille IA</small></td>
-          <td>Le fournisseur d'hébergement cloud Railway a été victime d'une intrusion informatique (exploitant une faille dans son infrastructure de compilation) qui a conduit au vol de clés d'API et de secrets de clients. Des attaquants ont exploité ces identifiants pour générer massivement et frauduleusement pour 740 000 dollars de consommation de services d'IA. L'entreprise a pris l'engagement de couvrir les pertes des clients non remboursées par les fournisseurs d'IA.</td>
-          <td class="score high">6</td>
-        </tr>
-        <tr>
           <th scope="row">10/11/2026</th>
           <td><span class="tag">Cybersécurité</span><small>Vol de données</small></td>
           <td>Un chercheur en sécurité (du groupe LunarisSec) a révélé une vulnérabilité de type IDOR (contrôle d'accès insuffisant) sur une plateforme de l'entreprise française de santé à domicile SOS Oxygène. Cette faille potentielle aurait rendu accessibles plus de 15 000 lignes de données administratives et personnelles de patients (identité, coordonnées, taille, structure de prise en charge et intervenants), augmentant le risque d'escroqueries ciblées et d'atteinte à la vie privée.</td>
           <td class="score crit">8</td>
         </tr>
         <tr>
-          <th scope="row">07/10/2026</th>
-          <td><span class="tag">Android</span><small>Composants Framework et System</small></td>
-          <td>Le bulletin d’octobre 2026 corrige 25 failles : 7 dans Framework et 18 dans System, dont 7 critiques. La plus grave permet une élévation locale de privilèges, sans interaction de l’utilisateur. Google n’a relevé aucune exploitation active. Correctifs publiés en deux niveaux (2026-10-01 et 2026-10-05).</td>
+          <th scope="row">20/10/2026</th>
+          <td><span class="tag">Cloud / CI-CD</span><small>Railway : infrastructure de compilation, OIDC mal configuré</small></td>
+          <td>Des attaquants exploitent une vulnérabilité inconnue de l’infrastructure de compilation de Railway (échappement partiel de l’isolation du système de fichiers). Ils récupèrent un identifiant interne, des historiques de compilation et le code source, puis découvrent une relation de confiance OpenID Connect (OIDC) mal configurée. Ils obtiennent des identifiants cloud temporaires et accèdent à un identifiant capable de déchiffrer les variables d’environnement des clients. Ils visaient surtout des clés d’API d’IA : environ 740 000 $ de consommation frauduleuse (« LLMjacking »). Jusqu’à 100 000 espaces de travail potentiellement exposés, 1 852 utilisateurs confirmés (jetons déchiffrés), 353 historiques de compilation consultés. Les attaquants n’ont pas été identifiés. Railway a corrigé les failles et déplacé les compilations vers des machines virtuelles éphémères. Aux clients de révoquer et remplacer leurs clés</td>
           <td class="score crit">8</td>
         </tr>
         <tr>
-          <th scope="row">07/10/2026</th>
-          <td><span class="tag">Utilisation de l’IA</span></td>
-          <td>Le titre de l’article 01net annonce un bilan de 129 000 failles débusquées par Claude Mythos (Anthropic). L’article n’a pas pu être lu : ce n’est pas une faille unique mais un bilan de détection. À compléter après lecture.</td>
-          <td class="score na">N/A</td>
+          <th scope="row">11/2025</th>
+          <td><span class="tag">SAP</span><small>Solution Manager (ABAP) et SQL Anywhere Monitor</small></td>
+          <td>Mise à jour de sécurité SAP de novembre 2025 : deux failles critiques. CVE-2025-42887 : absence de filtrage des entrées dans un module de fonction accessible à distance, ce qui permet à un attaquant non authentifié d’injecter et d’exécuter du code sur SAP Solution Manager (prise de contrôle possible, déplacement latéral dans les systèmes SAP). CVE-2025-42890 : identifiants codés en dur dans SQL Anywhere Monitor (version sans interface graphique), CVSS 10,0, qui offrent une porte dérobée administrative. Le correctif comprend aussi 1 faille de gravité élevée et 14 de gravité moyenne. À faire : appliquer le correctif, segmenter Solution Manager, désactiver les modules distants inutiles, renouveler les identifiants.</td>
+          <td class="score crit">10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Veille informatique fin novembre 2026</h2>
+  <div class="wrap" tabindex="0" role="region" aria-label="Tableau de veille 4">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Type de langage / technologie</th>
+          <th scope="col">Explication de la faille</th>
+          <th scope="col">Gravité /10</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">20/11/2026</th>
+          <td><span class="tag">Windows 11</span><small>Sécurité Windows : fonction « Emerging Risks »</small></td>
+          <td>Ce n’est pas une faille mais une nouvelle protection en test. Microsoft prépare « Emerging Risks », un tableau de bord qui repère les vulnérabilités connues dans les applications, pilotes et firmwares installés (il ne cherche pas de logiciels malveillants). Si un correctif existe, Windows propose de l’installer ; sinon il peut conseiller de désinstaller temporairement le logiciel. Fonction intégrée à la version 1000.29700.0.1003 de Sécurité Windows, déployée auprès des membres du programme Insider, sans date de disponibilité générale.</td>
+          <td><span class="score na">N/A</span></td>
+        </tr>
+        <tr>
+          <th scope="row">20/11/2026</th>
+          <td><span class="tag">WordPress</span><small>Cœur de WordPress (PHP), version 7.1.5</small></td>
+          <td>La version 7.1.5 corrige 20 failles. La plus grave est une élévation de privilèges sans authentification via les attributs du bloc « Template Part », pouvant mener à l’exécution de code à distance. S’y ajoutent 2 injections SQL (WP_Meta_Query et l’aperçu des modifications du personnalisateur), une prise de contrôle du Super Admin en multisite, des failles XSS, des fuites d’informations et un déni de service via XML-RPC. Correctifs portés jusqu’à la branche 4.7. Aucun numéro CVE ni score publié, et aucune exploitation constatée à la publication.</td>
+          <td><span class="score crit">9</span><small>estimation</small></td>
+        </tr>
+        <tr>
+          <th scope="row">27/11/2026</th>
+          <td><span class="tag">Cloud</span><small>Cloud One (US Air Force), accès d’administration</small></td>
+          <td>Selon trois sources de Reuters, des pirates ont infiltré Cloud One, la plateforme cloud de l’armée de l’air américaine (infrastructures de Microsoft, Amazon, Oracle et Alphabet). Elle héberge notamment le commandement et contrôle lié aux radars de défense aérienne, le suivi des munitions et les données du personnel. Les auteurs, l’ampleur de l’intrusion et un éventuel vol de données sont inconnus, et l’armée de l’air ne confirme rien. Le Cyber Command a été appelé pour évaluer les dégâts, et les migrations et mises à jour d’applications ont été suspendues. La faille technique exploitée n’est pas précisée.</td>
+          <td><span class="score crit">8</span><small>estimation</small></td>
+        </tr>
+        <tr>
+          <th scope="row">26/11/2026</th>
+          <td><span class="tag">SQL</span><small>Détection d’injection SQL par machine learning</small></td>
+          <td>Ce n’est pas une faille mais une étude (Discover Internet of Things). Un algorithme de sélection de caractéristiques (bSFLA, mêlant théorie du chaos et algorithme de saut de grenouilles) réduit les attributs analysés à environ 30 % et porte la précision de détection des injections SQL jusqu’à 99,47 % en moyenne, avec 99,63 % pour les K plus proches voisins. Limite signalée par les auteurs : les données viennent de requêtes générées, pas de trafic réel d’entreprise.</td>
+          <td><span class="score na">N/A</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Veille informatique début décembre 2026</h2>
+  <div class="wrap" tabindex="0" role="region" aria-label="Tableau de veille 5">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Type de langage / technologie</th>
+          <th scope="col">Explication de la faille</th>
+          <th scope="col">Gravité /10</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">03/12/2026</th>
+          <td><span class="tag">Firmware (vBIOS)</span><small>Cartes graphiques AMD Radeon RX 7000 (RDNA 3)</small></td>
+          <td>Plusieurs constructeurs (Sapphire, Gigabyte, ASRock, PowerColor) publient de nouveaux vBIOS pour corriger des vulnérabilités dont la nature exacte reste inconnue. Gigabyte cite le bulletin AMD-SN-6023, introuvable sur le portail de sécurité d’AMD. AMD confirme qu’il s’agit de vulnérabilités et a choisi de distribuer les correctifs avant leur divulgation publique, pour laisser le temps de protéger le matériel. Sapphire couvre 8 références, PowerColor 32 cartes. ASRock a dû remplacer son utilitaire 1.0.5 (problèmes) par la version 1.0.6. Acer, ASUS et XFX n’ont pas encore publié de correctifs.</td>
+          <td><span class="score na">N/A</span><small>nature non divulguée</small></td>
+        </tr>
+        <tr>
+          <th scope="row">30/11/2026</th>
+          <td><span class="tag">iOS</span><small>Anciennes versions d’iOS, attaque via une page web</small></td>
+          <td>WhatsApp alerte les utilisateurs d’iPhone : une vulnérabilité des anciennes versions d’iOS permet de compromettre l’appareil par la simple visite d’un site infecté, sans installer d’application ni cliquer sur quoi que ce soit. WhatsApp indique qu’elle est déjà exploitée pour diffuser des logiciels malveillants. Elle s’inquiète surtout de deux kits de piratage connus, Coruna et DarkSword. Les pirates pourraient prendre le contrôle des applications de l’appareil, WhatsApp comprise. Remède : installer la dernière mise à jour d’iOS, et WhatsApp pourrait bloquer l’accès aux comptes des appareils non mis à jour.</td>
+          <td><span class="score crit">9</span><small>estimation</small></td>
+        </tr>
+        <tr>
+          <th scope="row">09/11/2026</th>
+          <td><span class="tag">Plateforme SaaS / IA santé</span><small>Assort Health (agents vocaux IA pour cabinets médicaux)</small></td>
+          <td>Une partie non autorisée a accédé à certaines parties de la plateforme en exploitant une faille dans les propres contrôles de sécurité de l’entreprise. Détectée le soir du 9 novembre, la plateforme a été rétablie avec des contrôles renforcés le lendemain matin. IronGate Cybersécurité enquête. C’est le deuxième incident en quelques mois, après un premier en août où aucune donnée de patient ou de client n’avait été consultée. Cette fois, on ne sait pas encore quelles données ont été consultées ni quels clients sont touchés. Annonce publiée le 30/11/2026.</td>
+          <td><span class="score high">7</span><small>estimation</small></td>
+        </tr>
+        <tr>
+          <th scope="row">02/12/2026</th>
+          <td><span class="tag">Utilisation de l’IA</span><small>GitHub : analyse de code (CodeQL, AI Scanning)</small></td>
+          <td>Ce n’est pas une faille mais un bilan et de nouveaux outils. GitHub a détecté plus de 200 millions de vulnérabilités entre janvier et octobre 2026, soit le double de l’année précédente, car les agents IA écrivent une part croissante du code (injections SQL, secrets exposés, dépendances hallucinées). Réponse en trois niveaux : révision locale avec <code>/security-review</code> dans Copilot, analyse des pull requests avec CodeQL et AI Scanning (qui couvre aussi PHP), et analyses du dépôt entier avec Standard AI Scan. Deep Scan (basé sur MDASH de Microsoft) est en préversion privée.</td>
+          <td><span class="score na">N/A</span></td>
         </tr>
       </tbody>
     </table>
   </div>
 </main>
-
-</body></html>
+</body>
+</html>
